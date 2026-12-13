@@ -586,6 +586,31 @@ a { color: inherit; }
   .credits__call { margin: 0; }
 }
 
+/* ---------- Burbuja de WhatsApp ---------- */
+
+.wa {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 0.5rem 1.2rem -0.3rem rgba(40, 8, 2, 0.65), 0 0 0 3px var(--bone);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.25s var(--ease-out);
+}
+.wa svg { width: 1.9rem; height: 1.9rem; fill: currentColor; }
+@media (hover: hover) { .wa:hover { transform: scale(1.07); } }
+.wa:active { transform: scale(0.94); }
+
+/* que la burbuja no tape el teléfono de los créditos */
+.credits { padding-bottom: max(5.5rem, calc(env(safe-area-inset-bottom) + 5rem)); }
+
 @media (prefers-reduced-motion: reduce) {
   .acc__bellows,
   .acc__treble,
