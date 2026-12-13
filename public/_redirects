@@ -1,0 +1,4 @@
+# Mientras dure el menú al barril, el QR de "solo comidas" también abre este menú.
+# 302 (temporal) para que los navegadores no lo guarden al volver a la carta clásica.
+/menu-comidas.html / 302
+/menu-comidas / 302

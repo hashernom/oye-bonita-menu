@@ -22,3 +22,6 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+# Wrangler local cache
+.wrangler/

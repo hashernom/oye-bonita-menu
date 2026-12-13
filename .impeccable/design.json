@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T04:23:55+00:00",
+  "title": "Design System: Al Barril · Oye Bonita",
+  "extensions": {
+    "colorMeta": {
+      "achiote": {
+        "role": "primary",
+        "displayName": "Rojo achiote",
+        "canonical": "#a8321a",
+        "tonalRamp": [
+          "#a8321a",
+          "#8a2713",
+          "#6f1f10"
+        ]
+      },
+      "achiote-deep": {
+        "role": "primary",
+        "displayName": "Achiote hondo",
+        "canonical": "#8a2713"
+      },
+      "achiote-shade": {
+        "role": "primary",
+        "displayName": "Achiote sombra",
+        "canonical": "#6f1f10"
+      },
+      "calendula": {
+        "role": "secondary",
+        "displayName": "Caléndula",
+        "canonical": "#fbb930",
+        "tonalRamp": [
+          "#ffd36b",
+          "#fbb930",
+          "#d99a17"
+        ]
+      },
+      "hueso": {
+        "role": "neutral",
+        "displayName": "Hueso",
+        "canonical": "#f6ebdd"
+      },
+      "hueso-soft": {
+        "role": "neutral",
+        "displayName": "Hueso suave",
+        "canonical": "#f0d5c3"
+      },
+      "hueso-line": {
+        "role": "neutral",
+        "displayName": "Línea hueso",
+        "canonical": "rgba(246, 235, 221, 0.3)"
+      },
+      "rejilla": {
+        "role": "tertiary",
+        "displayName": "Rejilla",
+        "canonical": "#1b1413",
+        "tonalRamp": [
+          "#4a3f39",
+          "#2c2522",
+          "#1b1413",
+          "#120e0d",
+          "#0b0807"
+        ]
+      },
+      "nacar-light": {
+        "role": "tertiary",
+        "displayName": "Nácar luz",
+        "canonical": "#fffaf0"
+      },
+      "nacar": {
+        "role": "tertiary",
+        "displayName": "Nácar",
+        "canonical": "#efe2cc",
+        "tonalRamp": [
+          "#fffaf0",
+          "#efe2cc",
+          "#bfa98a"
+        ]
+      },
+      "nacar-edge": {
+        "role": "tertiary",
+        "displayName": "Nácar borde",
+        "canonical": "#bfa98a"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "\"AL BARRIL\" a todo el ancho, una línea; 6.5–11rem desde 56rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Nombre del plato en sus notas y llamado final de créditos."
+      },
+      "headline-sm": {
+        "displayName": "Headline pequeño",
+        "purpose": "Título de sección \"Nota por nota\"."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombre del plato en la lista."
+      },
+      "price": {
+        "displayName": "Precio",
+        "purpose": "Precios en caléndula, cifras tabulares."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Preparación del plato, máx. 36ch."
+      },
+      "body-sm": {
+        "displayName": "Body pequeño",
+        "purpose": "Acompañamientos en hueso suave, máx. 40ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de créditos y marca del encabezado, mayúsculas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "boton-reposo",
+        "value": "0 0.12rem 0.25rem rgba(40, 8, 2, 0.45)",
+        "purpose": "Botón de nácar de la lista en reposo."
+      },
+      {
+        "name": "boton-hundido",
+        "value": "inset 0 0.14rem 0.3rem rgba(90, 40, 0, 0.55)",
+        "purpose": "Botón del plato activo, hundido en oro."
+      },
+      {
+        "name": "insignia-engastada",
+        "value": "0 0 0 3px #1b1413, 0 0.35rem 0.6rem -0.1rem rgba(40, 8, 2, 0.6)",
+        "purpose": "Insignia de nácar de cada nota en su anillo negro."
+      },
+      {
+        "name": "sombra-fuelle",
+        "value": "0 0.3rem 0.5rem -0.2rem rgba(40, 8, 2, 0.5)",
+        "purpose": "Tira de fuelle sobre el papel."
+      },
+      {
+        "name": "sombra-instrumento",
+        "value": "radial-gradient(closest-side, rgba(45, 9, 3, 0.55), transparent)",
+        "purpose": "Elipse bajo el acordeón."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva de toda transición de estado y del apretón de fuelle."
+      },
+      {
+        "name": "respiracion",
+        "value": "4.2s ease-in-out infinite; scaleX 1 → 0.93",
+        "purpose": "Fuelle en reposo; solo corre en pantalla."
+      },
+      {
+        "name": "apreton",
+        "value": "0.75s ease-out; scaleX 1 → 0.82 → 1.03 → 1",
+        "purpose": "Al tocar un plato."
+      },
+      {
+        "name": "pasada-hilera",
+        "value": "0.32s ease-out; scale 0.72; desfase 38ms por botón",
+        "purpose": "Los botones de la hilera se presionan en cascada."
+      },
+      {
+        "name": "estado",
+        "value": "0.25s fila / 0.35s botón / 0.4s tecla",
+        "purpose": "Transiciones de hover y activo."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Con prefers-reduced-motion no hay animaciones ni transiciones y el desplazamiento es instantáneo."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "ancha",
+        "value": "56rem"
+      }
+    ],
+    "background": {
+      "value": "#a8321a + grano fractal SVG (feTurbulence 0.85, 2 octavas) + radial-gradient(120% 80% at 30% 0%, transparent 55%, rgba(80, 18, 8, 0.35) 100%)",
+      "purpose": "Tinta única con grano de offset y viñeta."
+    }
+  },
+  "components": [
+    {
+      "name": "Botón de nácar",
+      "kind": "button",
+      "refersTo": "nacar-button",
+      "description": "Marcador circular de cada plato en la lista; el activo se hunde en oro.",
+      "html": "<span class=\"ds-nacar\">1</span> <span class=\"ds-nacar is-active\">2</span>",
+      "css": ".ds-nacar { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fffaf0, #efe2cc 55%, #bfa98a); box-shadow: 0 0.12rem 0.25rem rgba(40, 8, 2, 0.45); color: #6f1f10; font-family: \"Sofia Sans Extra Condensed\", \"Arial Narrow\", sans-serif; font-weight: 900; font-size: 1.05rem; transition: background 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nacar.is-active, .ds-nacar:hover { background: radial-gradient(circle at 50% 60%, #ffd36b, #fbb930 60%, #d99a17); box-shadow: inset 0 0.14rem 0.3rem rgba(90, 40, 0, 0.55); }"
+    },
+    {
+      "name": "Fila de plato",
+      "kind": "custom",
+      "refersTo": "track-row",
+      "description": "Enlace de fila completa: botón, nombre y precio; lleva a las notas del plato.",
+      "html": "<div class=\"ds-bg\"><a class=\"ds-track\" href=\"#\"><span class=\"ds-no\">1</span><span class=\"ds-name\">Costillas al Barril</span><span class=\"ds-price\">$35.000</span></a></div>",
+      "css": ".ds-bg { background: #a8321a; color: #f6ebdd; padding: 1rem; } .ds-track { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; min-height: 3.6rem; padding: 0.55rem 0.15rem; border-top: 1px solid rgba(246, 235, 221, 0.3); border-bottom: 1px solid rgba(246, 235, 221, 0.3); font-family: \"Sofia Sans Extra Condensed\", \"Arial Narrow\", sans-serif; color: inherit; text-decoration: none; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-track:hover { background-color: rgba(60, 12, 4, 0.18); } .ds-track:active { background-color: rgba(60, 12, 4, 0.24); } .ds-track:focus-visible { outline: 2px solid #fbb930; outline-offset: 4px; border-radius: 2px; } .ds-no { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fffaf0, #efe2cc 55%, #bfa98a); box-shadow: 0 0.12rem 0.25rem rgba(40, 8, 2, 0.45); color: #6f1f10; font-weight: 900; font-size: 1.05rem; } .ds-name { font-weight: 800; font-size: 1.6rem; line-height: 1; text-transform: uppercase; } .ds-price { font-weight: 800; font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums lining-nums; color: #fbb930; }"
+    },
+    {
+      "name": "Insignia de nota",
+      "kind": "custom",
+      "refersTo": "nacar-badge",
+      "description": "Botón de nácar engastado en anillo negro que encabeza cada nota del plato.",
+      "html": "<div class=\"ds-bg\"><span class=\"ds-badge\">3</span></div>",
+      "css": ".ds-bg { background: #a8321a; padding: 1rem; } .ds-badge { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fffaf0, #efe2cc 55%, #bfa98a); box-shadow: 0 0 0 3px #1b1413, 0 0.35rem 0.6rem -0.1rem rgba(40, 8, 2, 0.6); font-family: \"Sofia Sans Extra Condensed\", \"Arial Narrow\", sans-serif; font-weight: 900; font-size: 1.2rem; line-height: 1; color: #6f1f10; }"
+    },
+    {
+      "name": "Tira de fuelle",
+      "kind": "custom",
+      "refersTo": "bellows-strip",
+      "description": "Separador ornamental de 14px: pliegues negros, cintas hueso y esquineros caléndula.",
+      "html": "<div class=\"ds-bg\"><div class=\"ds-fuelle\"></div></div>",
+      "css": ".ds-bg { background: #a8321a; padding: 1.5rem 1rem; } .ds-fuelle { height: 14px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Crect width='8' height='14' fill='%232c2522'/%3E%3Crect x='8' width='8' height='14' fill='%23120e0d'/%3E%3Crect width='16' height='2' fill='%23f6ebdd'/%3E%3Crect y='12' width='16' height='2' fill='%23f6ebdd'/%3E%3Cpath d='M4 2h8l-4 4zM4 12h8l-4-4z' fill='%23fbb930'/%3E%3C/svg%3E\") 0 0 / 16px 14px repeat-x; box-shadow: 0 0.3rem 0.5rem -0.2rem rgba(40, 8, 2, 0.5); }"
+    },
+    {
+      "name": "Nota del plato",
+      "kind": "card",
+      "description": "Margen numerado, nombre, precio grande, preparación y acompañamientos. Sin caja ni fondo propio.",
+      "html": "<div class=\"ds-bg\"><article class=\"ds-cut\"><span class=\"ds-badge\">2</span><div><h3 class=\"ds-cut-name\">Chicharrón al Barril</h3><p class=\"ds-cut-price\">$38.000</p><p class=\"ds-prep\">Chicharrón carnudo al barril bañado en chimichurri ahumado de pimentones.</p><p class=\"ds-side\"><span class=\"ds-lead\">Acompañado de</span> yuca al vapor.</p></div></article></div>",
+      "css": ".ds-bg { background: #a8321a; color: #f6ebdd; padding: 1.5rem 1rem; } .ds-cut { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.6rem; } .ds-badge { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-top: 0.2rem; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fffaf0, #efe2cc 55%, #bfa98a); box-shadow: 0 0 0 3px #1b1413, 0 0.35rem 0.6rem -0.1rem rgba(40, 8, 2, 0.6); font-family: \"Sofia Sans Extra Condensed\", \"Arial Narrow\", sans-serif; font-weight: 900; font-size: 1.2rem; color: #6f1f10; } .ds-cut-name { margin: 0; font-family: \"Sofia Sans Extra Condensed\", \"Arial Narrow\", sans-serif; font-weight: 900; font-size: 3.4rem; line-height: 0.84; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; } .ds-cut-price { margin: 0.9rem 0 1.4rem; font-family: \"Sofia Sans Extra Condensed\", \"Arial Narrow\", sans-serif; font-weight: 800; font-size: 2.1rem; line-height: 1; font-variant-numeric: tabular-nums lining-nums; color: #fbb930; } .ds-prep { margin: 0; max-width: 36ch; font-family: \"Sofia Sans\", system-ui, sans-serif; font-size: 1.2rem; font-weight: 500; line-height: 1.42; } .ds-side { margin: 1.1rem 0 0; max-width: 40ch; font-family: \"Sofia Sans\", system-ui, sans-serif; font-size: 1.05rem; line-height: 1.55; color: #f0d5c3; } .ds-lead { font-family: \"Sofia Sans Extra Condensed\", \"Arial Narrow\", sans-serif; font-weight: 800; font-size: 1.12em; letter-spacing: 0.06em; text-transform: uppercase; color: #f6ebdd; }"
+    },
+    {
+      "name": "Créditos",
+      "kind": "custom",
+      "refersTo": "credits-call",
+      "description": "Llamado final en caléndula y datos de la casa en lista de definiciones.",
+      "html": "<div class=\"ds-bg\"><p class=\"ds-call\">Pídelo a tu mesero</p><dl class=\"ds-list\"><div><dt>Dirección</dt><dd>Calle 5 No. 31-45</dd></div><div><dt>Teléfono</dt><dd><a href=\"#\">318 789 9803</a></dd></div></dl></div>",
+      "css": ".ds-bg { background: #a8321a; color: #f6ebdd; padding: 1.5rem 1rem; } .ds-call { margin: 0 0 2rem; font-family: \"Sofia Sans Extra Condensed\", \"Arial Narrow\", sans-serif; font-weight: 900; font-size: 3rem; line-height: 0.86; text-transform: uppercase; color: #fbb930; } .ds-list { display: grid; gap: 0.65rem; margin: 0; } .ds-list div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; } .ds-list dt { font-family: \"Sofia Sans Extra Condensed\", \"Arial Narrow\", sans-serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: #f0d5c3; } .ds-list dd { margin: 0; font-family: \"Sofia Sans\", system-ui, sans-serif; font-size: 1rem; } .ds-list a { color: inherit; text-decoration-color: #fbb930; text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; } .ds-list a:focus-visible { outline: 2px solid #fbb930; outline-offset: 4px; border-radius: 2px; }"
+    },
+    {
+      "name": "Teclado del acordeón",
+      "kind": "custom",
+      "description": "Fragmento del tablero: tres hileras de botones de nácar; la hilera activa en caléndula. El SVG completo vive en public/index.html.",
+      "html": "<svg class=\"ds-keys\" viewBox=\"0 0 50 60\" width=\"100\" height=\"120\"><defs><radialGradient id=\"ds-n\" cx=\"0.36\" cy=\"0.3\" r=\"0.75\"><stop offset=\"0\" stop-color=\"#fffaf0\"/><stop offset=\"0.55\" stop-color=\"#efe2cc\"/><stop offset=\"1\" stop-color=\"#bfa98a\"/></radialGradient></defs><rect width=\"50\" height=\"60\" rx=\"8\" fill=\"#1b1413\" stroke=\"#fbb930\"/><g><circle cx=\"12\" cy=\"18\" r=\"5.3\" class=\"ds-key\"/><circle cx=\"12\" cy=\"36\" r=\"5.3\" class=\"ds-key\"/></g><g class=\"ds-on\"><circle cx=\"25\" cy=\"10\" r=\"5.3\" class=\"ds-key\"/><circle cx=\"25\" cy=\"28\" r=\"5.3\" class=\"ds-key\"/><circle cx=\"25\" cy=\"46\" r=\"5.3\" class=\"ds-key\"/></g><g><circle cx=\"38\" cy=\"18\" r=\"5.3\" class=\"ds-key\"/><circle cx=\"38\" cy=\"36\" r=\"5.3\" class=\"ds-key\"/></g></svg>",
+      "css": ".ds-keys { display: block; background: #a8321a; padding: 10px; } .ds-key { fill: url(#ds-n); stroke: #0d0a09; stroke-width: 1; transition: fill 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-on .ds-key, .ds-keys:hover .ds-key { fill: #fbb930; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El acordeón de la casa",
+    "overview": "La página es la contracarátula de un disco vallenato impresa en una sola tinta, presidida por un acordeón de botones dibujado en SVG. Las tres hileras del teclado son los tres platos: tocar un plato aprieta el fuelle y enciende su hilera en oro. El resto es tipografía condensada sobre rojo achiote con grano de offset, sin fotos y sin tarjetas.\n\nDensidad de cartel, una columna en el teléfono. La lectura va de la lista numerada a las notas de cada plato y cierra con los créditos. El color vive en la tinta; el brillo, en los materiales del instrumento y en los precios.\n\nRechazo confirmado: la carta oscura de asadero con serif dorada, humo y tarjetas apiladas. El vinilo de la primera tirada se reemplazó por el acordeón a pedido del usuario.",
+    "keyCharacteristics": [
+      "Una sola tinta de fondo, rojo achiote, con grano de offset y viñeta.",
+      "Acordeón de botones SVG como objeto central, con fuelle que respira.",
+      "Botón de nácar como marcador de cada plato; el activo se hunde en oro.",
+      "Condensada en mayúsculas para lo que se elige; Sofia Sans para lo que se lee.",
+      "Tira de fuelle negra con esquineros dorados como único separador ornamental."
+    ],
+    "rules": [
+      {
+        "name": "La Regla de la Tinta Única",
+        "body": "El fondo es achiote en toda la página; ninguna sección cambia de fondo. La profundidad sale del grano y la viñeta.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Oro Grande",
+        "body": "Caléndula sobre achiote da 3.85:1: solo en texto grande (precios desde 1.45rem a 800, llamado final) o piezas no textuales.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de las Dos Voces",
+        "body": "Lo que se elige va en la condensada y en mayúsculas; lo que se lee va en Sofia Sans en caja normal.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de la Cifra Quieta",
+        "body": "Todo precio lleva tabular-nums lining-nums.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Objeto",
+        "body": "Solo los objetos del acordeón proyectan sombra; texto, filas y secciones van planos.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do dejar el fondo en achiote con su grano en toda la página.",
+      "Do marcar cada plato con su botón de nácar y conservar la correspondencia plato = hilera del teclado.",
+      "Do usar caléndula para precios, el llamado final y las partes metálicas del instrumento.",
+      "Do separar con filetes hueso-line de 1px o con la tira de fuelle; nada más.",
+      "Do respetar prefers-reduced-motion: sin respiración, sin apretón, desplazamiento instantáneo.",
+      "Do pausar las animaciones del acordeón cuando sale de pantalla."
+    ],
+    "donts": [
+      "Don't usar caléndula en texto de lectura (3.85:1 sobre achiote).",
+      "Don't introducir un segundo color de fondo, tarjetas o paneles con radio.",
+      "Don't poner sombras en texto, filas o secciones.",
+      "Don't volver a la carta oscura de asadero: serif dorada, humo, tarjetas apiladas.",
+      "Don't agregar fotos de platos ni ilustraciones ajenas al acordeón.",
+      "Don't reemplazar el acordeón por otro objeto central."
+    ]
+  }
+}
