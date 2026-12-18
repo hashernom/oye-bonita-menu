@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Al Barril · Oye Bonita — La Casa del Vallenato</title>
+  <meta name="description" content="Menú experimental al barril de Oye Bonita: Costillas, Chicharrón y Bondiola al barril.">
+  <meta property="og:title" content="Al Barril · Oye Bonita">
+  <meta property="og:description" content="Edición experimental. Tres cortes al barril en La Casa del Vallenato.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta name="theme-color" content="#a8321a">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="barril.css">
+</head>
+<body>
+  <main class="sleeve">
+
+    <div class="extension-bar">
+      <p class="extension-bar__label">Menú del domingo</p>
+      <a class="extension-bar__back" id="volver-menu-original" href="../index.html#menu-original">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5 4 8l5.5 5.5"/></svg>
+        Volver al menú original
+      </a>
+    </div>
+
+    <header class="sleeve__top">
+      <img class="sleeve__logo" src="logo-oye-bonita.webp" width="720" height="357" alt="Oye Bonita">
+      <p class="sleeve__meta">Edición<br>experimental</p>
+    </header>
+
+    <section class="front" aria-labelledby="titulo">
+      <h1 class="front__title" id="titulo">Al Barril</h1>
+
+      <div class="squeeze" aria-hidden="true">
+        <svg class="accordion" viewBox="0 0 404 244">
+          <defs>
+            <radialGradient id="nacar" cx="0.36" cy="0.3" r="0.75">
+              <stop offset="0" stop-color="#fffaf0"/><stop offset="0.55" stop-color="#efe2cc"/><stop offset="1" stop-color="#bfa98a"/>
+            </radialGradient>
+            <pattern id="rejilla" width="9" height="9" patternUnits="userSpaceOnUse">
+              <rect width="9" height="9" fill="#1a1312"/><path d="M4.5,1.2 L7.8,4.5 L4.5,7.8 L1.2,4.5 Z" fill="none" stroke="#fbb930" stroke-width="0.9"/>
+            </pattern>
+            <linearGradient id="pliegue-luz" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#1a1514"/><stop offset="0.7" stop-color="#3a312d"/><stop offset="1" stop-color="#4a3f39"/>
+            </linearGradient>
+            <linearGradient id="pliegue-sombra" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#2a2320"/><stop offset="0.35" stop-color="#110d0c"/><stop offset="1" stop-color="#0b0807"/>
+            </linearGradient>
+          </defs>
+          <g class="acc__bass">
+            <rect x="6" y="36" width="66" height="172" rx="12" class="acc__body"/>
+            <rect x="13" y="43" width="52" height="158" rx="7" class="acc__trim"/>
+            <rect x="19" y="56" width="40" height="132" rx="4" fill="url(#rejilla)"/>
+          </g>
+          <g class="acc__bellows">
+            <rect x="72" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="80" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="88" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="96" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="104" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="112" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="120" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="128" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="136" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="144" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="152" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="160" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="168" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="176" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="184" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="192" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="200" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="208" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="216" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="224" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="232" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="240" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="248" y="46" width="8" height="152" class="pleat pleat--lit"/><rect x="256" y="46" width="8" height="152" class="pleat pleat--shade"/>
+            <rect x="72" y="46" width="192" height="5" class="acc__tape"/><rect x="72" y="193" width="192" height="5" class="acc__tape"/>
+            <path d="M76,51 L84,51 L80,57 Z M76,193 L84,193 L80,187 Z" class="acc__corner"/>
+            <path d="M92,51 L100,51 L96,57 Z M92,193 L100,193 L96,187 Z" class="acc__corner"/>
+            <path d="M108,51 L116,51 L112,57 Z M108,193 L116,193 L112,187 Z" class="acc__corner"/>
+            <path d="M124,51 L132,51 L128,57 Z M124,193 L132,193 L128,187 Z" class="acc__corner"/>
+            <path d="M140,51 L148,51 L144,57 Z M140,193 L148,193 L144,187 Z" class="acc__corner"/>
+            <path d="M156,51 L164,51 L160,57 Z M156,193 L164,193 L160,187 Z" class="acc__corner"/>
+            <path d="M172,51 L180,51 L176,57 Z M172,193 L180,193 L176,187 Z" class="acc__corner"/>
+            <path d="M188,51 L196,51 L192,57 Z M188,193 L196,193 L192,187 Z" class="acc__corner"/>
+            <path d="M204,51 L212,51 L208,57 Z M204,193 L212,193 L208,187 Z" class="acc__corner"/>
+            <path d="M220,51 L228,51 L224,57 Z M220,193 L228,193 L224,187 Z" class="acc__corner"/>
+            <path d="M236,51 L244,51 L240,57 Z M236,193 L244,193 L240,187 Z" class="acc__corner"/>
+            <path d="M252,51 L260,51 L256,57 Z M252,193 L260,193 L256,187 Z" class="acc__corner"/>
+          </g>
+          <g class="acc__treble">
+            <rect x="264" y="26" width="86" height="192" rx="12" class="acc__body"/>
+            <rect x="271" y="33" width="72" height="178" rx="7" class="acc__trim"/>
+            <rect x="277" y="40" width="60" height="122" rx="4" fill="url(#rejilla)"/>
+            <rect x="270" y="90" width="74" height="22" rx="3" class="acc__plate"/>
+            <text x="307" y="105.5" class="acc__brand">OYE BONITA</text>
+            <text x="307" y="186" class="acc__fine">LA CASA DEL</text>
+            <text x="307" y="197" class="acc__fine">VALLENATO</text>
+            <rect x="350" y="18" width="50" height="208" rx="8" class="acc__board"/>
+            <text x="362" y="12" class="acc__num">1</text>
+            <text x="375" y="12" class="acc__num">2</text>
+            <text x="388" y="12" class="acc__num">3</text>
+            <g class="acc__row" data-row="a1">
+              <circle cx="362" cy="39.2" r="5.3" class="key" style="--i:0"/>
+              <circle cx="362" cy="57.6" r="5.3" class="key" style="--i:1"/>
+              <circle cx="362" cy="76.0" r="5.3" class="key" style="--i:2"/>
+              <circle cx="362" cy="94.4" r="5.3" class="key" style="--i:3"/>
+              <circle cx="362" cy="112.8" r="5.3" class="key" style="--i:4"/>
+              <circle cx="362" cy="131.2" r="5.3" class="key" style="--i:5"/>
+              <circle cx="362" cy="149.6" r="5.3" class="key" style="--i:6"/>
+              <circle cx="362" cy="168.0" r="5.3" class="key" style="--i:7"/>
+              <circle cx="362" cy="186.4" r="5.3" class="key" style="--i:8"/>
+              <circle cx="362" cy="204.8" r="5.3" class="key" style="--i:9"/>
+            </g>
+            <g class="acc__row" data-row="a2">
+              <circle cx="375" cy="30.0" r="5.3" class="key" style="--i:0"/>
+              <circle cx="375" cy="48.4" r="5.3" class="key" style="--i:1"/>
+              <circle cx="375" cy="66.8" r="5.3" class="key" style="--i:2"/>
+              <circle cx="375" cy="85.2" r="5.3" class="key" style="--i:3"/>
+              <circle cx="375" cy="103.6" r="5.3" class="key" style="--i:4"/>
+              <circle cx="375" cy="122.0" r="5.3" class="key" style="--i:5"/>
+              <circle cx="375" cy="140.4" r="5.3" class="key" style="--i:6"/>
+              <circle cx="375" cy="158.8" r="5.3" class="key" style="--i:7"/>
+              <circle cx="375" cy="177.2" r="5.3" class="key" style="--i:8"/>
+              <circle cx="375" cy="195.6" r="5.3" class="key" style="--i:9"/>
+              <circle cx="375" cy="214.0" r="5.3" class="key" style="--i:10"/>
+            </g>
+            <g class="acc__row" data-row="a3">
+              <circle cx="388" cy="39.2" r="5.3" class="key" style="--i:0"/>
+              <circle cx="388" cy="57.6" r="5.3" class="key" style="--i:1"/>
+              <circle cx="388" cy="76.0" r="5.3" class="key" style="--i:2"/>
+              <circle cx="388" cy="94.4" r="5.3" class="key" style="--i:3"/>
+              <circle cx="388" cy="112.8" r="5.3" class="key" style="--i:4"/>
+              <circle cx="388" cy="131.2" r="5.3" class="key" style="--i:5"/>
+              <circle cx="388" cy="149.6" r="5.3" class="key" style="--i:6"/>
+              <circle cx="388" cy="168.0" r="5.3" class="key" style="--i:7"/>
+              <circle cx="388" cy="186.4" r="5.3" class="key" style="--i:8"/>
+              <circle cx="388" cy="204.8" r="5.3" class="key" style="--i:9"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <ol class="tracks" aria-label="Platos del menú al barril">
+        <li>
+          <a class="track" href="#a1" data-track="a1">
+            <span class="track__no">1</span>
+            <span class="track__name">Costillas al Barril</span>
+            <span class="track__price">$35.000</span>
+          </a>
+        </li>
+        <li>
+          <a class="track" href="#a2" data-track="a2">
+            <span class="track__no">2</span>
+            <span class="track__name">Chicharrón al Barril</span>
+            <span class="track__price">$38.000</span>
+          </a>
+        </li>
+        <li>
+          <a class="track" href="#a3" data-track="a3">
+            <span class="track__no">3</span>
+            <span class="track__name">Bondiola al Barril</span>
+            <span class="track__price">$30.000</span>
+          </a>
+        </li>
+      </ol>
+      <a class="to-bar" href="#bebidas">
+        <span class="to-bar__label">Bebidas</span>
+        <span class="to-bar__hint">Cócteles, micheladas, cervezas y licores</span>
+        <svg class="to-bar__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg>
+      </a>
+    </section>
+
+    <section class="notes" aria-labelledby="notas">
+      <h2 class="notes__title" id="notas">Nota por nota</h2>
+
+      <article class="cut" id="a1" data-track="a1" aria-labelledby="a1-name">
+        <p class="cut__no" aria-hidden="true">1</p>
+        <div class="cut__body">
+          <h3 class="cut__name" id="a1-name">Costillas al Barril</h3>
+          <p class="cut__price"><span class="sr-only">Precio: </span>$35.000</p>
+          <p class="cut__prep">Costilla san Luis al barril, embalsamada en mostaza americana y enriquecida con sal y azúcar.</p>
+          <p class="cut__side"><span class="cut__lead">Acompañada de</span> ensalada coleslaw de autor y papa en casco con salsa de tocineta ahumada.</p>
+        </div>
+      </article>
+
+      <article class="cut" id="a2" data-track="a2" aria-labelledby="a2-name">
+        <p class="cut__no" aria-hidden="true">2</p>
+        <div class="cut__body">
+          <h3 class="cut__name" id="a2-name">Chicharrón al Barril</h3>
+          <p class="cut__price"><span class="sr-only">Precio: </span>$38.000</p>
+          <p class="cut__prep">Chicharrón carnudo al barril bañado en chimichurri ahumado de pimentones.</p>
+          <p class="cut__side"><span class="cut__lead">Acompañado de</span> yuca al vapor empotrada en base de suero enriquecido en leche, con ensalada fresca de limón, sal y tomate.</p>
+        </div>
+      </article>
+
+      <article class="cut" id="a3" data-track="a3" aria-labelledby="a3-name">
+        <p class="cut__no" aria-hidden="true">3</p>
+        <div class="cut__body">
+          <h3 class="cut__name" id="a3-name">Bondiola al Barril</h3>
+          <p class="cut__price"><span class="sr-only">Precio: </span>$30.000</p>
+          <p class="cut__prep">Bondiola jamonada al barril en rub seco de azúcar y pimienta, bañada en BBQ de cerveza y naranja.</p>
+          <p class="cut__side"><span class="cut__lead">Acompañada de</span> puré de papa con tinte de mermelada de tocineta y ensalada tropical de queso y fruta.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="bar" id="bebidas" aria-labelledby="bebidas-t">
+      <h2 class="notes__title" id="bebidas-t">Bebidas</h2>
+      <nav class="bar__nav" aria-label="Tipos de bebida">
+        <a href="#b-cocteles-clasicos">Cócteles Clásicos</a>
+        <a href="#b-cocteles-de-autor-oye-bonita">Cócteles de Autor "Oye Bonita"</a>
+        <a href="#b-mojitos-daiquiris-y-gin">Mojitos, Daiquiris y Gin</a>
+        <a href="#b-micheladas">Micheladas</a>
+        <a href="#b-sodas-artesanales">Sodas Artesanales</a>
+        <a href="#b-aguardiente">Aguardiente</a>
+        <a href="#b-ron">Ron</a>
+        <a href="#b-whisky">Whisky</a>
+        <a href="#b-tequila-750-ml">Tequila (750 ml)</a>
+        <a href="#b-otros-licores">Otros Licores</a>
+        <a href="#b-cervezas">Cervezas</a>
+      </nav>
+      <div class="bar__group">
+        <h3 class="bar__groupname">Cóctel de la casa y mezclas</h3>
+        <section class="shelf" id="b-cocteles-clasicos" aria-labelledby="b-cocteles-clasicos-t">
+          <h4 class="shelf__name" id="b-cocteles-clasicos-t">Cócteles Clásicos</h4>
+          <ul class="pours">
+            <li class="pour">
+              <span class="pour__name">Piña Colada - "Ilusiones"</span>
+              <span class="pour__price">$20.000</span>
+              <span class="pour__desc">Ron blanco, coco y piña.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Cosmopolitan - "Obsesión"</span>
+              <span class="pour__price">$18.000</span>
+              <span class="pour__desc">Vodka, cítricos y arándanos.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Tequila Sunrise - "Terremoto"</span>
+              <span class="pour__price">$22.000</span>
+              <span class="pour__desc">Tequila, naranja y granadina.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Sexo en la Playa - "La Cometimos"</span>
+              <span class="pour__price">$20.000</span>
+              <span class="pour__desc">Ron, frutas y dulzor tropical.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Cuba Libre - "Ron para Todo el Mundo"</span>
+              <span class="pour__price">$22.000</span>
+              <span class="pour__desc">Ron oscuro, limón y cola.</span>
+            </li>
+          </ul>
+        </section>
+        <section class="shelf" id="b-cocteles-de-autor-oye-bonita" aria-labelledby="b-cocteles-de-autor-oye-bonita-t">
+          <h4 class="shelf__name" id="b-cocteles-de-autor-oye-bonita-t">Cócteles de Autor "Oye Bonita"</h4>
+          <ul class="pours">
+            <li class="pour">
+              <span class="pour__name">Tu Olvido</span>
+              <span class="pour__price">$25.000</span>
+              <span class="pour__desc">Gin, maracuyá y notas dulces.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Cuando la Vi</span>
+              <span class="pour__price">$25.000</span>
+              <span class="pour__desc">Vodka, pitaya y menta.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Ahí Vas Paloma</span>
+              <span class="pour__price">$25.000</span>
+              <span class="pour__desc">Frutal y refrescante.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">María Moñito</span>
+              <span class="pour__price">$25.000</span>
+              <span class="pour__desc">Ron, mandarina y menta.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">El Santo Cachón</span>
+              <span class="pour__price">$26.000</span>
+              <span class="pour__desc">Tequila, limón y jalapeño.</span>
+            </li>
+          </ul>
+        </section>
+        <section class="shelf" id="b-mojitos-daiquiris-y-gin" aria-labelledby="b-mojitos-daiquiris-y-gin-t">
+          <h4 class="shelf__name" id="b-mojitos-daiquiris-y-gin-t">Mojitos, Daiquiris y Gin</h4>
+          <ul class="pours">
+            <li class="pour">
+              <span class="pour__name">Mojito (Frutos Rojos o Maracuyá)</span>
+              <span class="pour__price">$17.000</span>
+              <span class="pour__desc">Ron, hierbabuena y fruta natural.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Daiquiri Manguito Biche</span>
+              <span class="pour__price">$20.000</span>
+              <span class="pour__desc">Fresco, ácido y atrevido.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Daiquiri Todo de Cabeza</span>
+              <span class="pour__price">$20.000</span>
+              <span class="pour__desc">Intenso y tropical.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Gin &amp; Tonic Osito Dormilón</span>
+              <span class="pour__price">$20.000</span>
+              <span class="pour__desc">Refrescante y cítrico.</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Gin &amp; Tonic Niña Bonita</span>
+              <span class="pour__price">$20.000</span>
+              <span class="pour__desc">Suave y elegante.</span>
+            </li>
+          </ul>
+        </section>
+        <section class="shelf" id="b-micheladas" aria-labelledby="b-micheladas-t">
+          <h4 class="shelf__name" id="b-micheladas-t">Micheladas</h4>
+          <ul class="pours">
+            <li class="pour">
+              <span class="pour__name">Tradicional</span>
+              <span class="pour__price">$3.000</span>
+              <span class="pour__desc">Michelado tradicional</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Cariñito de mi vida</span>
+              <span class="pour__price">$5.000</span>
+              <span class="pour__desc">Michelado de mango</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Terremoto</span>
+              <span class="pour__price">$6.000</span>
+              <span class="pour__desc">Michelado de mango y jalapeño</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">La Celosa</span>
+              <span class="pour__price">$7.000</span>
+              <span class="pour__desc">Michelado de frutos amarillos</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Oye Bonita</span>
+              <span class="pour__price">$8.000</span>
+              <span class="pour__desc">Michelado mix de frutas</span>
+            </li>
+          </ul>
+        </section>
+        <section class="shelf" id="b-sodas-artesanales" aria-labelledby="b-sodas-artesanales-t">
+          <h4 class="shelf__name" id="b-sodas-artesanales-t">Sodas Artesanales</h4>
+          <ul class="pours">
+            <li class="pour">
+              <span class="pour__name">Tamarindo &amp; Mandarina</span>
+              <span class="pour__price">$15.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Maracuyá Picante</span>
+              <span class="pour__price">$15.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Frutos Rojos</span>
+              <span class="pour__price">$15.000</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <div class="bar__group">
+        <h3 class="bar__groupname">Licores</h3>
+        <section class="shelf" id="b-aguardiente" aria-labelledby="b-aguardiente-t">
+          <h4 class="shelf__name" id="b-aguardiente-t">Aguardiente</h4>
+          <table class="sizes">
+            <thead><tr><th scope="col"><span class="sr-only">Licor</span></th><th scope="col">375 ml</th><th scope="col">750 ml</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Antioqueño</th><td>$55.000</td><td>$100.000</td></tr>
+              <tr><th scope="row">Amarillo</th><td>$55.000</td><td>$100.000</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="shelf" id="b-ron" aria-labelledby="b-ron-t">
+          <h4 class="shelf__name" id="b-ron-t">Ron</h4>
+          <table class="sizes">
+            <thead><tr><th scope="col"><span class="sr-only">Licor</span></th><th scope="col">375 ml</th><th scope="col">750 ml</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ron Caldas Tradicional</th><td>$55.000</td><td>$100.000</td></tr>
+              <tr><th scope="row">Ron Caldas 8 años</th><td>$100.000</td><td>$190.000</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="shelf" id="b-whisky" aria-labelledby="b-whisky-t">
+          <h4 class="shelf__name" id="b-whisky-t">Whisky</h4>
+          <ul class="pours">
+            <li class="pour">
+              <span class="pour__name">Buchanans Deluxe (375 ml)</span>
+              <span class="pour__price">$150.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Buchanans Deluxe (750 ml)</span>
+              <span class="pour__price">$280.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Buchanans Master (750 ml)</span>
+              <span class="pour__price">$320.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Old Parr (750 ml)</span>
+              <span class="pour__price">$260.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Red Label (750 ml)</span>
+              <span class="pour__price">$140.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Black Label (750 ml)</span>
+              <span class="pour__price">$250.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Double Black (750 ml)</span>
+              <span class="pour__price">$300.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Jack Daniels (750 ml)</span>
+              <span class="pour__price">$220.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Jack Daniels Canela (750 ml)</span>
+              <span class="pour__price">$220.000</span>
+            </li>
+          </ul>
+        </section>
+        <section class="shelf" id="b-tequila-750-ml" aria-labelledby="b-tequila-750-ml-t">
+          <h4 class="shelf__name" id="b-tequila-750-ml-t">Tequila (750 ml)</h4>
+          <ul class="pours">
+            <li class="pour">
+              <span class="pour__name">José Cuervo</span>
+              <span class="pour__price">$200.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Centenario Plata</span>
+              <span class="pour__price">$210.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Don Julio Blanco</span>
+              <span class="pour__price">$360.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Don Julio 70</span>
+              <span class="pour__price">$580.000</span>
+            </li>
+          </ul>
+        </section>
+        <section class="shelf" id="b-otros-licores" aria-labelledby="b-otros-licores-t">
+          <h4 class="shelf__name" id="b-otros-licores-t">Otros Licores</h4>
+          <ul class="pours">
+            <li class="pour">
+              <span class="pour__name">Vino (Copa)</span>
+              <span class="pour__price">$25.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">JP Chenet (Lata)</span>
+              <span class="pour__price">$20.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">JP Chenet (Botella)</span>
+              <span class="pour__price">$130.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Vodka Smirnoff Tamarindo (750 ml)</span>
+              <span class="pour__price">$120.000</span>
+            </li>
+          </ul>
+        </section>
+        <section class="shelf" id="b-cervezas" aria-labelledby="b-cervezas-t">
+          <h4 class="shelf__name" id="b-cervezas-t">Cervezas</h4>
+          <ul class="pours">
+            <li class="pour">
+              <span class="pour__name">Poker / Aguila</span>
+              <span class="pour__price">$5.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Aguila Light / Club Colombia / Redd's / Budweiser / Heineken / Coronita</span>
+              <span class="pour__price">$6.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Stella Artois</span>
+              <span class="pour__price">$12.000</span>
+            </li>
+            <li class="pour">
+              <span class="pour__name">Smirnoff</span>
+              <span class="pour__price">$14.000</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+
+    <footer class="credits">
+      <p class="credits__call">Pídelo a tu mesero</p>
+      <dl class="credits__list">
+        <div><dt>Casa</dt><dd>Oye Bonita — La Casa del Vallenato</dd></div>
+        <div><dt>Dirección</dt><dd>Calle 5 No. 31-45</dd></div>
+        <div><dt>Teléfono</dt><dd><a href="tel:+573187899803">318 789 9803</a></dd></div>
+      </dl>
+    </footer>
+
+  </main>
+  <a class="wa" href="https://wa.me/message/AG5GUP6IYOCTP1" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <script src="barril.js" defer></script>
+  <script src="volver.js" defer></script>
+</body>
+</html>

@@ -28,6 +28,7 @@ Para que otros lo vean desde sus celulares, solo hay que subir los archivos a un
 | `qr-menu-completo.png` | QR del menú completo | ❌ No |
 | `qr-menu-comidas.png` | QR del menú de comidas | ❌ No |
 | `README.md` | Este manual | ❌ No |
+| `domingo/` | Menú del domingo (Al Barril): su página, estilos, fuentes y lógica | ✅ Para cambiar sus platos, edita `domingo/index.html` |
 
 > **Regla de oro:** para cambiar platos, precios o descripciones, edita únicamente `data/menu-data.js`.
 
@@ -113,6 +114,17 @@ Copia este bloque dentro de `"items"` de la categoría que quieras, después del
 ### 6. Categorías con subcategorías
 
 Las categorías **Licores** y **Cócteles** tienen subcategorías. Edítalas igual: busca la subcategoría y modifica sus `"items"`.
+
+### 7. Menú del domingo (Al Barril)
+
+El menú del domingo vive en la carpeta `domingo/` y conserva su propio diseño (el acordeón, los tres cortes al barril y las bebidas). Está disponible en las dos variantes de la carta: la completa (`index.html`) y la de solo comidas (`menu-comidas.html`).
+
+- En la cabecera de cada menú hay un botón **Domingo** que abre el menú Al Barril a página completa.
+- El enlace **Volver al menú original** regresa a la variante desde la que entró (carta completa o menú de comidas).
+- La detección de domingo usa la hora de Colombia (`America/Bogota`): si hoy es domingo, la carta original redirige automáticamente al menú Al Barril. Al volver al menú original se agrega `?original=1` a la URL para que no lo redirija otra vez; al pulsar de nuevo **Domingo** vuelve el menú del domingo.
+- Para cambiar los platos, precios o textos de este menú, edita `domingo/index.html`. Cada precio aparece dos veces: en la lista de platos (`track__price`) y en las notas del plato (`cut__price`). Su diseño está en `domingo/barril.css` y su lógica en `domingo/barril.js`, `domingo/volver.js` y `domingo/transicion.js`.
+
+Ya no hace falta cambiar de rama: el menú del domingo y la carta original se publican juntos desde la raíz de `master`, incluyendo la carpeta `domingo/`.
 
 ---
 

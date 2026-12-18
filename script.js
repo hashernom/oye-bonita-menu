@@ -457,6 +457,17 @@
         });
     }
 
+    // El header es sticky y en móvil crece con el acceso a «Domingo». Mantener
+    // el scroll-padding a su altura para que las categorías no queden tapadas.
+    function syncHeaderScrollPadding() {
+        const header = document.querySelector('.main-header');
+        if (!header) return;
+        const height = header.offsetHeight;
+        if (height > 0) {
+            document.documentElement.style.scrollPaddingTop = (height + 8) + 'px';
+        }
+    }
+
     // Función para crear destellos dorados en la pantalla de carga
     function createGoldenSparkles() {
         const welcomeScreen = document.querySelector('.welcome-screen');
@@ -870,6 +881,13 @@
             
             // Inicializar DOM
             initDOM();
+
+            syncHeaderScrollPadding();
+            const header = document.querySelector('.main-header');
+            if (header && window.ResizeObserver) {
+                new ResizeObserver(syncHeaderScrollPadding).observe(header);
+            }
+            window.addEventListener('resize', syncHeaderScrollPadding);
             
             // Cargar datos
             await loadMenuData();

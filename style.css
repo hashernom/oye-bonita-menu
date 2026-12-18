@@ -450,6 +450,129 @@ a:hover { color: var(--gold-bright); }
     margin-bottom: 0;
 }
 
+/* Acceso al menú especial del domingo */
+.domingo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-shrink: 0;
+    padding: 0.5rem 0.9rem 0.5rem 0.8rem;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, rgba(123, 31, 42, 0.42), rgba(212, 175, 55, 0.08));
+    color: var(--gold-light);
+    line-height: 1;
+    text-decoration: none;
+    transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.domingo-link:hover,
+.domingo-link:focus-visible {
+    border-color: var(--gold-bright);
+    background: var(--gold);
+    color: #050505;
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-1px);
+}
+
+.domingo-link:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+.domingo-link > i {
+    font-size: 0.95rem;
+    color: var(--gold-bright);
+    transition: color 0.25s ease;
+}
+
+.domingo-link:hover > i,
+.domingo-link:focus-visible > i { color: #050505; }
+
+.domingo-link__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.domingo-link__title {
+    font-family: var(--font-colonial);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.domingo-link__sub {
+    font-family: var(--font-body);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Transición de entrada al menú del domingo */
+.domingo-saliendo { overflow: hidden; }
+
+.domingo-transicion {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    overflow: hidden;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 32%, rgba(251, 185, 48, 0.24), transparent 58%),
+        #a8321a;
+    clip-path: circle(0 at var(--domingo-x, 50%) var(--domingo-y, 50%));
+    transition: clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.domingo-transicion.is-activa {
+    clip-path: circle(200vmax at var(--domingo-x, 50%) var(--domingo-y, 50%));
+}
+
+.domingo-transicion__inner {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.97);
+    transition: opacity 0.45s ease 0.15s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+
+.domingo-transicion.is-activa .domingo-transicion__inner {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.domingo-transicion__label {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-colonial);
+    font-size: clamp(0.75rem, 2vw, 0.95rem);
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+}
+
+.domingo-transicion__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3.8rem, 15vw, 8.5rem);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--gold-light);
+    text-wrap: balance;
+}
+
 /* Buscador */
 .header-search {
     flex: 1;
@@ -1124,6 +1247,11 @@ a:hover { color: var(--gold-bright); }
         order: 2;
         max-width: 100%;
         margin: 0;
+    }
+
+    .domingo-link {
+        order: 3;
+        align-self: center;
     }
 
     .search-results {

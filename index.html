@@ -13,6 +13,23 @@
 
     <title>OYE BONITA - La Casa del Vallenato | Menú</title>
 
+    <script>
+        // En domingo (hora de Colombia) se abre directamente el menú Al Barril.
+        // Con ?original=1 o #menu-original se respeta la vuelta a esta carta.
+        (function () {
+            try {
+                var esDomingo = new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'America/Bogota',
+                    weekday: 'short'
+                }).format(new Date()).toLowerCase().indexOf('sun') === 0;
+                var quiereOriginal = /[?&]original=1(&|$)/.test(location.search) || location.hash === '#menu-original';
+                if (esDomingo && !quiereOriginal) {
+                    location.replace('domingo/index.html?volver=completo');
+                }
+            } catch (error) {}
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -81,6 +98,15 @@
                         </div>
                         <div class="search-results" id="search-results" aria-live="polite"></div>
                     </div>
+
+                    <!-- Acceso al menú especial del domingo -->
+                    <a class="domingo-link" href="domingo/index.html?volver=completo" aria-label="Ver el menú del domingo: Al Barril">
+                        <i class="fas fa-fire" aria-hidden="true"></i>
+                        <span class="domingo-link__text">
+                            <span class="domingo-link__title">Domingo</span>
+                            <span class="domingo-link__sub">Al Barril</span>
+                        </span>
+                    </a>
                 </div>
             </header>
 
@@ -96,7 +122,7 @@
                 </section>
 
                 <!-- Navegación de categorías del menú -->
-                <section class="menu-navigation">
+                <section class="menu-navigation" id="menu-original">
                     <div class="container">
                         <p class="section-title">Nuestro Menú</p>
                         <h2 class="section-heading">Carta de la Casa</h2>
@@ -238,6 +264,7 @@
     <!-- Scripts -->
     <script src="data/menu-data.js"></script>
     <script src="script.js"></script>
+    <script src="domingo/transicion.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const welcomeScreen = document.getElementById('welcome-screen');
