@@ -1421,6 +1421,37 @@ a:hover { color: var(--gold-bright); }
 .whatsapp-link:hover .icon,
 .whatsapp-link:focus-visible .icon { color: #050505; }
 
+/* Burbuja fija de WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    z-index: 999;
+    text-decoration: none;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+}
+.whatsapp-float .icon {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(37, 211, 102, 0.6);
+    color: #fff;
+    background: #20bd5a;
+}
+
 .back-to-top {
     display: flex;
     width: max-content;
@@ -1554,6 +1585,17 @@ a:hover { color: var(--gold-bright); }
 
     .back-to-top { margin-top: 0.9rem; }
 
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+    }
+    .whatsapp-float .icon {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
     .welcome-content { padding: 1.5rem; }
     .logo-img-welcome { height: 100px; }
     .welcome-logo .tagline { font-size: 1.6rem; }
@@ -1567,6 +1609,17 @@ a:hover { color: var(--gold-bright); }
     .domingo-link { padding: 0.3rem 0.45rem; }
     .domingo-link__title { font-size: 0.68rem; letter-spacing: 0.04em; }
     .menu-item-price { min-width: 74px; font-size: 1.1rem; }
+
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+    }
+    .whatsapp-float .icon {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
 }
 
 /* Reduced motion */
@@ -1592,7 +1645,7 @@ a:hover { color: var(--gold-bright); }
 /* Print */
 @media print {
     .main-header, .menu-subnav, .whatsapp-link, .welcome-screen, .vallenato-trio,
-    .hero-order, .back-to-top,
+    .hero-order, .back-to-top, .whatsapp-float,
     .particle, .music-note, .golden-sparkle {
         display: none !important;
     }
