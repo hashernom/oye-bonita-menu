@@ -19,9 +19,10 @@ Para que otros lo vean desde sus celulares, solo hay que subir los archivos a un
 | Archivo | ¿Qué es? | ¿Lo editas? |
 |---------|----------|-------------|
 | `index.html` | Menú completo (comidas y bebidas) | ❌ No |
-| `menu-comidas.html` | Menú reducido (solo comidas) | ❌ No |
+| `menu-comidas.html` | Menú de solo comidas para el negocio aliado (no incluye bebidas) | ❌ No |
 | `style.css` | Colores, tamaños y diseño | ❌ No |
 | `script.js` | Lógica, animaciones y búsqueda | ❌ No |
+| `assets/` | Fuentes e iconos propios del menú (ya no se cargan desde internet) | ❌ No |
 | `data/menu-data.js` | **Datos del menú** | ✅ **Sí, aquí editas** |
 | `data/menu-data-backup.json` | Copia de seguridad del menú | ❌ Solo en emergencias |
 | `logo-oye-bonita.png` | Logo del restaurante | ❌ No |
@@ -167,7 +168,7 @@ Descarga las imágenes y reemplaza `qr-menu-completo.png` y `qr-menu-comidas.png
 ## Preguntas frecuentes
 
 ### ¿Se necesita internet para que funcione?
-Solo la primera vez que se abre, para cargar las fuentes y los iconos. Después, el menú puede usarse sin conexión.
+No para cargar el menú: las fuentes y los iconos están en la carpeta `assets/` del proyecto. Solo los enlaces externos (como WhatsApp) necesitan conexión.
 
 ### ¿Funciona en celulares?
 Sí. El menú se adapta automáticamente a celulares, tablets y computadores.
@@ -188,13 +189,13 @@ El proyecto incluye `data/menu-data-backup.json`. Si algo sale mal, puedes resta
 
 ## Características del sitio
 
-- Menú interactivo con navegación por categorías.
-- Buscador de platos en tiempo real.
+- Menú interactivo con barra de categorías fija y activa según la sección visible.
+- Buscador de platos en tiempo real, sin importar tildes ni mayúsculas, con navegación por teclado.
 - Diseño adaptable a cualquier pantalla.
-- Notas musicales y partículas decorativas.
+- Motivos vallenatos (acordeón, caja y guacharaca) y partículas decorativas.
 - Pantalla de bienvenida animada.
 - Paleta de colores vallenata (negro y dorado).
-- Sin necesidad de servidor ni instalación para probarlo localmente.
+- Sin necesidad de servidor, instalación ni recursos externos para probarlo localmente.
 
 ---
 

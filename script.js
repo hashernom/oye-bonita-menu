@@ -32,6 +32,24 @@
         }
     };
 
+    // Compara texto sin importar tildes, mayúsculas ni signos.
+    function normalizeText(value) {
+        return String(value == null ? '' : value)
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/['’`]/g, '')
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function(ch) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+    }
+
     // Carga de datos (usa datos embebidos para funcionar sin servidor)
     function transformAndStoreData(data) {
         menuData = {};
@@ -157,7 +175,7 @@
     }
 
     // Crea elemento de item de menú simplificado
-    function createMenuItemElement(item, showTags = true) {
+    function createMenuItemElement(item, showTags = true, headingTag = 'h4') {
         const div = document.createElement('div');
         div.className = 'menu-item-simple';
         div.dataset.itemId = item.id;
@@ -179,13 +197,18 @@
         
         let awardHTML = '';
         if (item.award) {
-            awardHTML = `<span class="menu-item-award"><i class="fas fa-trophy"></i> ${item.award}</span>`;
+            awardHTML = `<span class="menu-item-award"><svg class="icon" aria-hidden="true"><use href="#i-trofeo"></use></svg> ${item.award}</span>`;
         }
+
+        const heading = headingTag === 'h5' ? 'h5' : 'h4';
+        const descriptionHTML = item.descripcion
+            ? `<p class="menu-item-description">${item.descripcion}</p>`
+            : '';
 
         div.innerHTML = `
             <div class="menu-item-info">
-                <h4 class="menu-item-title">${item.nombre}${awardHTML}</h4>
-                <p class="menu-item-description">${item.descripcion}</p>
+                <${heading} class="menu-item-title">${item.nombre}${awardHTML}</${heading}>
+                ${descriptionHTML}
                 ${tagsHTML}
             </div>
             <div class="menu-item-price">${Utils.formatPrice(item.precio)}</div>
@@ -255,7 +278,7 @@
             // Renderizar items de la subcategoría
             if (subcategory.items && subcategory.items.length > 0) {
                 subcategory.items.forEach(item => {
-                    const itemElement = createMenuItemElement(item, showTags);
+                    const itemElement = createMenuItemElement(item, showTags, 'h5');
                     itemsContainer.appendChild(itemElement);
                 });
             } else {
@@ -279,27 +302,76 @@
         Utils.log('Todas las categorías cargadas');
     }
     
+    // Marca el chip activo y lo anuncia a tecnologías asistivas.
+    function setActiveCategory(category) {
+        if (!categoryButtons) return;
+        categoryButtons.forEach(btn => {
+            const isActive = btn.dataset.category === category;
+            btn.classList.toggle('active', isActive);
+            if (isActive) {
+                btn.setAttribute('aria-current', 'true');
+            } else {
+                btn.removeAttribute('aria-current');
+            }
+        });
+    }
+
     // Navega a una categoría específica (scroll suave)
     function navigateToCategory(category) {
         const targetSection = document.getElementById(category);
-        if (targetSection) {
-            // Actualizar botones activos
-            categoryButtons.forEach(btn => {
-                if (btn.dataset.category === category) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
+        if (!targetSection) return;
+        setActiveCategory(category);
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        targetSection.scrollIntoView({
+            behavior: reduceMotion ? 'auto' : 'smooth',
+            block: 'start'
+        });
+        Utils.log(`Navegando a categoría: ${category}`);
+    }
+
+    // El chip activo sigue a la sección que está bajo la cabecera.
+    function setupScrollSpy() {
+        if (!categoryButtons) return;
+        const ids = Array.from(categoryButtons)
+            .map(btn => btn.dataset.category)
+            .filter(id => id && document.getElementById(id));
+        let frame = null;
+
+        function updateActiveCategory() {
+            frame = null;
+            const header = document.querySelector('.main-header');
+            const subnav = document.querySelector('.menu-subnav');
+            const line = (header ? header.offsetHeight : 0) + (subnav ? subnav.offsetHeight : 0) + 16;
+            let current = null;
+            ids.forEach(id => {
+                const rect = document.getElementById(id).getBoundingClientRect();
+                if (rect.top <= line && rect.bottom > line) current = id;
             });
-            
-            // Scroll suave a la sección
-            targetSection.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-            
-            Utils.log(`Navegando a categoría: ${category}`);
+            setActiveCategory(current);
         }
+
+        function requestUpdate() {
+            if (frame !== null) return;
+            frame = requestAnimationFrame(updateActiveCategory);
+        }
+
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('resize', requestUpdate);
+        window.addEventListener('hashchange', requestUpdate);
+        updateActiveCategory();
+    }
+
+    // Enlace discreto al final de cada sección para volver al inicio de la carta.
+    function addBackToTopLinks() {
+        document.querySelectorAll('.menu-section').forEach(section => {
+            const container = section.querySelector('.container');
+            if (!container) return;
+            const link = document.createElement('a');
+            link.className = 'back-to-top';
+            link.href = '#top';
+            link.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-subir"></use></svg><span>Volver arriba</span>';
+            container.appendChild(link);
+        });
     }
 
     // Configura event listeners
@@ -313,6 +385,8 @@
             });
         });
         
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         // Navegación suave para enlaces internos
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
@@ -323,7 +397,7 @@
                 const targetElement = document.querySelector(targetId);
                 if (targetElement) {
                     targetElement.scrollIntoView({
-                        behavior: 'smooth',
+                        behavior: reduceMotion ? 'auto' : 'smooth',
                         block: 'start'
                     });
                 }
@@ -359,93 +433,64 @@
         }
     }
     
-    // Función para crear notas musicales flotantes
+    // Ornamento: instrumentos vallenatos en línea, detrás del contenido y con
+    // menos frecuencia que las notas-emoji anteriores.
     function createFloatingMusicNotes() {
-        const symbols = ['♩', '♪', '♫', '♬', '🎵', '🎶'];
-        const noteColors = ['#FFFFFF', '#F5F5F5', '#E6B325', '#D4AF37', '#F8E6A8'];
-        
+        const motifs = ['i-acordeon', 'i-caja', 'i-guacharaca'];
+        const maxOnScreen = 2;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
         function spawnNote() {
+            if (reduceMotion.matches || document.querySelectorAll('.music-note').length >= maxOnScreen) return;
+
             const note = document.createElement('div');
-            note.className = 'music-note';
-            
-            // Seleccionar símbolo aleatorio
-            const symbol = symbols[Math.floor(Math.random() * symbols.length)];
-            note.textContent = symbol;
-            
-            // Posición horizontal aleatoria
-            note.style.left = (Math.random() * 90 + 5) + 'vw';
-            
-            // Tamaño y velocidad variable
-            const sizeVariants = ['', 'music-note--slow', 'music-note--fast'];
-            const variant = sizeVariants[Math.floor(Math.random() * sizeVariants.length)];
+            note.className = 'music-note music-note--vallenato';
+            note.setAttribute('aria-hidden', 'true');
+            note.innerHTML = `<svg class="icon icon--line" focusable="false"><use href="#${motifs[Math.floor(Math.random() * motifs.length)]}"></use></svg>`;
+
+            note.style.left = (Math.random() * 80 + 10) + 'vw';
+
+            const variant = Math.random() < 0.35 ? 'music-note--slow' : '';
             if (variant) note.classList.add(variant);
-            
-            // Color aleatorio (usando filter drop-shadow ya definido en CSS)
-            const color = noteColors[Math.floor(Math.random() * noteColors.length)];
-            note.style.color = color;
-            
-            // 30% de probabilidad de versión dorada con brillo extra
-            if (Math.random() < 0.3) {
-                note.classList.add('music-note--gold');
-            }
-            
-            // Variables CSS personalizadas para la animación
-            const driftX = (Math.random() * 80 - 40) + 'px';
-            const driftX2 = (Math.random() * 80 - 40) + 'px';
-            const driftX3 = (Math.random() * 80 - 40) + 'px';
-            const rotateDeg = (Math.random() * 60 - 30) + 'deg';
-            const rotateDeg2 = (Math.random() * 60 - 30) + 'deg';
-            const rotateDeg3 = (Math.random() * 60 - 30) + 'deg';
-            
+
+            const driftX = (Math.random() * 60 - 30) + 'px';
+            const driftX2 = (Math.random() * 60 - 30) + 'px';
+            const driftX3 = (Math.random() * 60 - 30) + 'px';
+            const rotateDeg = (Math.random() * 40 - 20) + 'deg';
+            const rotateDeg2 = (Math.random() * 40 - 20) + 'deg';
+            const rotateDeg3 = (Math.random() * 40 - 20) + 'deg';
+
             note.style.setProperty('--drift-x', driftX);
             note.style.setProperty('--drift-x2', driftX2);
             note.style.setProperty('--drift-x3', driftX3);
             note.style.setProperty('--rotate-deg', rotateDeg);
             note.style.setProperty('--rotate-deg2', rotateDeg2);
             note.style.setProperty('--rotate-deg3', rotateDeg3);
-            
-            // Posición inicial (desde abajo)
-            note.style.bottom = '-5vh';
-            
+            note.style.bottom = '-8vh';
+
             document.body.appendChild(note);
-            
-            // Eliminar la nota después de que termine la animación
-            const duration = variant === 'music-note--slow' ? 12000 :
-                           variant === 'music-note--fast' ? 6000 : 8000;
-            
+
+            const duration = variant === 'music-note--slow' ? 16000 : 11000;
             setTimeout(() => {
-                if (note.parentNode) {
-                    note.remove();
-                }
-            }, duration + 2000); // +2s por el animation-delay
+                if (note.parentNode) note.remove();
+            }, duration + 2000);
         }
-        
-        // Crear notas periódicamente
+
+        // Un motivo cada 3–5,5 s; nunca más de dos simultáneos.
         function scheduleNextNote() {
-            const delay = 800 + Math.random() * 2000; // 0.8-2.8 segundos entre notas
-            
+            const delay = 3200 + Math.random() * 2400;
             setTimeout(() => {
-                // Crear entre 1 y 3 notas simultáneas
-                const count = 1 + Math.floor(Math.random() * 3);
-                for (let i = 0; i < count; i++) {
-                    setTimeout(spawnNote, i * 300);
-                }
-                
+                spawnNote();
                 scheduleNextNote();
             }, delay);
         }
-        
-        // Iniciar después de un retraso inicial
-        setTimeout(scheduleNextNote, 2000);
-        
-        // Crear algunas notas iniciales
-        for (let i = 0; i < 5; i++) {
-            setTimeout(spawnNote, i * 400);
-        }
-        
-        Utils.log('Notas musicales flotantes creadas');
+
+        setTimeout(spawnNote, 1500);
+        setTimeout(scheduleNextNote, 3200);
+
+        Utils.log('Motivos vallenatos flotantes creados');
     }
-    
+
     // Inicializa elementos DOM (dinámico - escanea el DOM)
     function initDOM() {
         categoryButtons = document.querySelectorAll('.category-btn');
@@ -457,14 +502,19 @@
         });
     }
 
-    // El header es sticky y en móvil crece con el acceso a «Domingo». Mantener
-    // el scroll-padding a su altura para que las categorías no queden tapadas.
-    function syncHeaderScrollPadding() {
+    // La cabecera y la barra de categorías son sticky. Este es su alto real:
+    // lo usan la barra, los saltos de sección y el scroll-spy.
+    function syncLayoutMetrics() {
         const header = document.querySelector('.main-header');
+        const subnav = document.querySelector('.menu-subnav');
         if (!header) return;
-        const height = header.offsetHeight;
-        if (height > 0) {
-            document.documentElement.style.scrollPaddingTop = (height + 8) + 'px';
+        const headerHeight = header.offsetHeight;
+        const subnavHeight = subnav ? subnav.offsetHeight : 0;
+        if (headerHeight > 0) {
+            const root = document.documentElement;
+            root.style.setProperty('--header-h', headerHeight + 'px');
+            root.style.setProperty('--subnav-h', subnavHeight + 'px');
+            root.style.scrollPaddingTop = (headerHeight + subnavHeight + 8) + 'px';
         }
     }
 
@@ -550,321 +600,404 @@
 
     // Funcionalidad de búsqueda
     function setupSearch() {
+        const headerSearch = document.querySelector('.header-search');
         const searchInput = document.querySelector('.search-input');
         const clearButton = document.querySelector('.search-clear');
         const searchResults = document.querySelector('.search-results');
-        
-        if (!searchInput || !clearButton || !searchResults) {
+        const resultsList = document.querySelector('.search-results-list');
+        const emptyState = document.querySelector('.search-empty');
+        const statusEl = document.querySelector('.search-status');
+
+        if (!headerSearch || !searchInput || !clearButton || !searchResults || !resultsList || !emptyState) {
             Utils.log('Elementos de búsqueda no encontrados');
             return;
         }
-        
-        let searchTimeout = null;
-        
-        // Función para buscar en los datos del menú (incluyendo categorías)
-        function performSearch(query) {
-            if (!query.trim()) {
-                searchResults.innerHTML = '';
-                searchResults.classList.remove('active');
-                return;
-            }
-            
-            const normalizedQuery = query.toLowerCase().trim();
-            const results = [];
-            
-            // Mapeo de IDs de categoría a nombres para búsqueda
-            const categoryNames = {
-                'entradas': ['entradas', 'entrada', 'aperitivos', 'aperitivo', 'inicio'],
-                'hamburguesas': ['hamburguesas', 'hamburguesa', 'hamburguesas', 'burger', 'burgers'],
-                'para-picar': ['para picar', 'picar', 'picadas', 'picada', 'compartir', 'compartidos'],
-                'comidas': ['comidas', 'comida', 'alimentos', 'platos fuertes', 'almuerzo', 'cena', 'alitas', 'pechuga', 'nuggets'],
-                'licores': ['licores', 'licor', 'bebidas alcoholicas', 'alcohol', 'tragos fuertes', 'aguardiente', 'ron', 'whisky', 'tequila', 'cervezas'],
-                'cocteles': ['cocteles', 'coctel', 'tragos', 'bebidas', 'cocktails', 'mojitos', 'daiquiris', 'micheladas']
-            };
-            
-            // Primero buscar categorías que coincidan
-            for (const categoryId in categoryNames) {
-                const searchTerms = categoryNames[categoryId];
-                const matchesCategory = searchTerms.some(term =>
-                    term.includes(normalizedQuery) || normalizedQuery.includes(term)
-                );
-                
-                if (matchesCategory) {
-                    results.push({
-                        type: 'category',
-                        id: categoryId,
-                        name: getCategoryDisplayName(categoryId),
-                        description: getCategoryDescription(categoryId),
-                        priority: 1 // Alta prioridad para categorías
-                    });
-                }
-            }
-            
-            // Luego buscar items del menú
-            for (const categoryId in menuData) {
-                const categoryData = menuData[categoryId];
-                
-                if (categoryData.hasSubcategories) {
-                    // Buscar en subcategorías
-                    categoryData.subcategories.forEach(subcat => {
-                        subcat.items.forEach(item => {
-                            if (matchesSearch(item, normalizedQuery)) {
-                                results.push({
-                                    type: 'item',
-                                    ...item,
-                                    category: categoryId,
-                                    subcategory: subcat.name,
-                                    priority: 2 // Prioridad media para items
-                                });
-                            }
-                        });
-                    });
-                } else {
-                    // Buscar en categorías simples
-                    categoryData.forEach(item => {
-                        if (matchesSearch(item, normalizedQuery)) {
-                            results.push({
-                                type: 'item',
+
+        const mobileSearch = window.matchMedia('(max-width: 768px)');
+        function syncSearchPlaceholder() {
+            searchInput.placeholder = mobileSearch.matches ? 'Buscar platos…' : 'Buscar platos, bebidas...';
+        }
+        syncSearchPlaceholder();
+        if (mobileSearch.addEventListener) mobileSearch.addEventListener('change', syncSearchPlaceholder);
+
+        const MIN_QUERY_LENGTH = 2;
+        const categoryNames = {
+            'entradas': ['entradas', 'entrada', 'aperitivos', 'aperitivo', 'inicio'],
+            'hamburguesas': ['hamburguesas', 'hamburguesa', 'burger', 'burgers'],
+            'para-picar': ['para picar', 'picar', 'picadas', 'picada', 'compartir', 'compartidos'],
+            'comidas': ['comidas', 'comida', 'alimentos', 'platos fuertes', 'almuerzo', 'cena'],
+            'licores': ['licores', 'licor', 'bebidas alcoholicas', 'bebidas alcohólicas', 'alcohol', 'tragos fuertes', 'aguardiente', 'ron', 'whisky', 'tequila', 'cervezas'],
+            'cocteles': ['cocteles', 'coctel', 'tragos', 'bebidas', 'cocktails', 'mojitos', 'daiquiris', 'micheladas']
+        };
+        const categoryDisplayNames = {
+            'entradas': 'Entradas',
+            'hamburguesas': 'Hamburguesas',
+            'para-picar': 'Para Picar',
+            'comidas': 'Comidas',
+            'licores': 'Licores',
+            'cocteles': 'Cócteles'
+        };
+        const categoryDescriptions = {
+            'entradas': 'Aperitivos y entradas para comenzar',
+            'hamburguesas': 'Hamburguesas artesanales con ingredientes frescos',
+            'para-picar': 'Platos para compartir en grupo',
+            'comidas': 'Platos fuertes y comidas especiales',
+            'licores': 'Bebidas alcohólicas y licores premium',
+            'cocteles': 'Cócteles clásicos y de autor'
+        };
+        const normalizedCategoryNames = {};
+        Object.keys(categoryNames).forEach(categoryId => {
+            normalizedCategoryNames[categoryId] = categoryNames[categoryId].map(normalizeText);
+        });
+
+        // Índice plano de platos y bebidas, con sus campos ya normalizados.
+        const searchIndex = [];
+        for (const categoryId in menuData) {
+            const categoryData = menuData[categoryId];
+            if (categoryData.hasSubcategories) {
+                categoryData.subcategories.forEach(subcat => {
+                    subcat.items.forEach(item => {
+                        searchIndex.push({
+                            item: {
                                 ...item,
                                 category: categoryId,
-                                subcategory: null,
-                                priority: 2
-                            });
-                        }
+                                subcategory: subcat.name,
+                                subcategoryDescription: subcat.description || ''
+                            },
+                            name: normalizeText(item.nombre),
+                            description: normalizeText(item.descripcion),
+                            tags: (item.tags || []).map(normalizeText),
+                            subcategory: normalizeText(subcat.name),
+                            subcategoryDescription: normalizeText(subcat.description || '')
+                        });
                     });
-                }
+                });
+            } else if (Array.isArray(categoryData)) {
+                categoryData.forEach(item => {
+                    searchIndex.push({
+                        item: { ...item, category: categoryId, subcategory: null, subcategoryDescription: '' },
+                        name: normalizeText(item.nombre),
+                        description: normalizeText(item.descripcion),
+                        tags: (item.tags || []).map(normalizeText),
+                        subcategory: '',
+                        subcategoryDescription: ''
+                    });
+                });
             }
-            
-            // Ordenar resultados: primero categorías, luego items
-            results.sort((a, b) => a.priority - b.priority);
-            
-            displaySearchResults(results, normalizedQuery);
         }
-        
-        // Función para obtener nombre de categoría para mostrar
-        function getCategoryDisplayName(categoryId) {
-            const names = {
-                'entradas': 'Entradas',
-                'hamburguesas': 'Hamburguesas',
-                'para-picar': 'Para Picar',
-                'comidas': 'Comidas',
-                'licores': 'Licores',
-                'cocteles': 'Cócteles'
-            };
-            return names[categoryId] || categoryId;
+
+        let searchTimeout = null;
+        let currentResults = [];
+        let activeIndex = -1;
+        let isOpen = false;
+        let suppressFocusOpen = false;
+
+        function setStatus(message) {
+            if (statusEl) statusEl.textContent = message || '';
         }
-        
-        // Función para obtener descripción de categoría
-        function getCategoryDescription(categoryId) {
-            const descriptions = {
-                'entradas': 'Aperitivos y entradas para comenzar',
-                'hamburguesas': 'Hamburguesas artesanales con ingredientes frescos',
-                'para-picar': 'Platos para compartir en grupo',
-                'comidas': 'Platos fuertes y comidas especiales',
-                'licores': 'Bebidas alcohólicas y licores premium',
-                'cocteles': 'Cócteles clásicos y de autor'
-            };
-            return descriptions[categoryId] || `Sección de ${getCategoryDisplayName(categoryId)}`;
+
+        function closeSearchPanel() {
+            isOpen = false;
+            searchResults.classList.remove('active');
+            searchInput.setAttribute('aria-expanded', 'false');
+            searchInput.removeAttribute('aria-activedescendant');
+            activeIndex = -1;
+            setActiveOption(-1);
         }
-        
-        // Función para verificar si un item coincide con la búsqueda
-        function matchesSearch(item, query) {
-            const searchFields = [
-                item.nombre.toLowerCase(),
-                item.descripcion.toLowerCase(),
-                ...(item.tags || []).map(tag => tag.toLowerCase())
-            ];
-            
-            return searchFields.some(field => field.includes(query));
+
+        function openSearchPanel() {
+            isOpen = true;
+            searchResults.classList.add('active');
+            searchInput.setAttribute('aria-expanded', 'true');
         }
-        
-        // Función para mostrar resultados (categorías e items)
-        function displaySearchResults(results, query) {
-            searchResults.innerHTML = '';
-            
-            if (results.length === 0) {
-                searchResults.innerHTML = `
-                    <div class="search-result-item no-results">
-                        <i class="fas fa-search"></i>
-                        <div class="result-content">
-                            <h4>No se encontraron resultados</h4>
-                            <p>No hay elementos que coincidan con "${query}"</p>
-                        </div>
-                    </div>
-                `;
-                searchResults.classList.add('active');
+
+        function resetSearch(options) {
+            const opts = options || {};
+            clearTimeout(searchTimeout);
+            searchTimeout = null;
+            searchInput.value = '';
+            clearButton.style.display = 'none';
+            resultsList.innerHTML = '';
+            emptyState.innerHTML = '';
+            emptyState.hidden = true;
+            resultsList.hidden = true;
+            currentResults = [];
+            activeIndex = -1;
+            setStatus('');
+            closeSearchPanel();
+            if (opts.focus) searchInput.focus();
+        }
+
+        function setActiveOption(index) {
+            const options = resultsList.querySelectorAll('[role="option"]');
+            activeIndex = index;
+            options.forEach((option, i) => {
+                const isActive = i === activeIndex;
+                option.classList.toggle('is-active', isActive);
+                option.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+            if (activeIndex >= 0 && options[activeIndex]) {
+                searchInput.setAttribute('aria-activedescendant', options[activeIndex].id);
+                options[activeIndex].scrollIntoView({ block: 'nearest' });
+            } else {
+                searchInput.removeAttribute('aria-activedescendant');
+            }
+        }
+
+        // Puntúa un plato: primero nombre (exacto, prefijo, parcial), después
+        // descripción, tags y por último la subcategoría. Las categorías van al final.
+        function scoreItem(entry, query) {
+            if (entry.name === query) return 100;
+            if (entry.name.startsWith(query)) return 90;
+            if (entry.name.includes(query)) return 80;
+            if (entry.name.split(' ').some(word => word.startsWith(query))) return 75;
+            if (entry.description.includes(query)) return 55;
+            if (entry.tags.some(tag => tag.includes(query))) return 45;
+            if (entry.subcategory.includes(query)) return 40;
+            if (entry.subcategoryDescription.includes(query)) return 30;
+            return 0;
+        }
+
+        function performSearch(query) {
+            const raw = query.trim();
+            resultsList.innerHTML = '';
+            emptyState.innerHTML = '';
+            emptyState.hidden = true;
+            resultsList.hidden = false;
+            currentResults = [];
+            activeIndex = -1;
+            searchInput.removeAttribute('aria-activedescendant');
+
+            if (!raw) {
+                resetSearch();
                 return;
             }
-            
-            // Limitar a 10 resultados
-            const limitedResults = results.slice(0, 10);
-            
-            limitedResults.forEach(result => {
-                const resultElement = document.createElement('div');
-                resultElement.className = 'search-result-item';
-                
+
+            const normalizedQuery = normalizeText(raw);
+            if (normalizedQuery.length < MIN_QUERY_LENGTH) {
+                resultsList.hidden = true;
+                emptyState.hidden = false;
+                emptyState.innerHTML = `<p class="search-message">Escribe al menos ${MIN_QUERY_LENGTH} letras para buscar.</p>`;
+                setStatus(`Escribe al menos ${MIN_QUERY_LENGTH} letras para buscar.`);
+                openSearchPanel();
+                return;
+            }
+
+            const itemHits = [];
+            searchIndex.forEach(entry => {
+                const score = scoreItem(entry, normalizedQuery);
+                if (score > 0) itemHits.push({ type: 'item', ...entry.item, score });
+            });
+            itemHits.sort((a, b) => b.score - a.score || a.nombre.localeCompare(b.nombre, 'es'));
+
+            const categoryHits = [];
+            Object.keys(normalizedCategoryNames).forEach(categoryId => {
+                const matches = normalizedCategoryNames[categoryId].some(term => term.includes(normalizedQuery));
+                if (matches) {
+                    categoryHits.push({
+                        type: 'category',
+                        id: categoryId,
+                        name: categoryDisplayNames[categoryId] || categoryId,
+                        description: categoryDescriptions[categoryId] || `Sección de ${categoryDisplayNames[categoryId] || categoryId}`,
+                        score: 20
+                    });
+                }
+            });
+
+            currentResults = itemHits.concat(categoryHits);
+
+            if (currentResults.length === 0) {
+                resultsList.hidden = true;
+                emptyState.hidden = false;
+                emptyState.innerHTML = '<p class="search-message"></p><div class="search-suggestions"></div>';
+                emptyState.querySelector('.search-message').textContent = `No encontramos «${raw}». Prueba sin tildes, con otra palabra o explora una categoría:`;
+                const suggestions = emptyState.querySelector('.search-suggestions');
+                Object.keys(categoryDisplayNames).forEach(categoryId => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'search-suggestion';
+                    button.textContent = categoryDisplayNames[categoryId];
+                    button.addEventListener('click', () => {
+                        resetSearch();
+                        navigateToCategory(categoryId);
+                    });
+                    suggestions.appendChild(button);
+                });
+                setStatus('0 resultados');
+                openSearchPanel();
+                return;
+            }
+
+            resultsList.hidden = false;
+            currentResults.forEach((result, index) => {
+                const option = document.createElement('div');
+                option.className = 'search-result-item';
+                option.id = 'search-option-' + index;
+                option.setAttribute('role', 'option');
+                option.setAttribute('aria-selected', 'false');
+                option.dataset.index = String(index);
+
                 if (result.type === 'category') {
-                    // Resultado de categoría
-                    resultElement.innerHTML = `
+                    option.innerHTML = `
                         <div class="result-content">
                             <div class="result-category-badge">
-                                <i class="fas fa-folder"></i>
+                                <svg class="icon" aria-hidden="true"><use href="#i-carpeta"></use></svg>
                                 <span>CATEGORÍA</span>
                             </div>
-                            <h4>${result.name}</h4>
-                            <p class="result-description">${result.description}</p>
+                            <h4>${escapeHtml(result.name)}</h4>
+                            <p class="result-description">${escapeHtml(result.description)}</p>
                             <div class="result-meta">
                                 <span class="result-category">Sección completa</span>
                             </div>
                         </div>
-                        <button class="result-action" aria-label="Ir a ${result.name}">
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
+                        <span class="result-action" aria-hidden="true"><svg class="icon"><use href="#i-flecha"></use></svg></span>
                     `;
                 } else {
-                    // Resultado de item
-                    resultElement.innerHTML = `
+                    const categoryLabel = result.subcategory || categoryDisplayNames[result.category] || result.category;
+                    option.innerHTML = `
                         <div class="result-content">
-                            <h4>${result.nombre}</h4>
-                            <p class="result-description">${result.descripcion}</p>
+                            <h4>${escapeHtml(result.nombre)}</h4>
+                            ${result.descripcion ? `<p class="result-description">${escapeHtml(result.descripcion)}</p>` : ''}
+                            ${result.subcategoryDescription ? `<p class="result-note">${escapeHtml(result.subcategoryDescription)}</p>` : ''}
                             <div class="result-meta">
                                 <span class="result-price">${Utils.formatPrice(result.precio)}</span>
-                                <span class="result-category">${result.subcategory || result.category}</span>
+                                <span class="result-category">${escapeHtml(categoryLabel)}</span>
                             </div>
                         </div>
-                        <button class="result-action" aria-label="Ver ${result.nombre}">
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
+                        <span class="result-action" aria-hidden="true"><svg class="icon"><use href="#i-flecha"></use></svg></span>
                     `;
                 }
-                
-                // Agregar evento para navegar al elemento
-                resultElement.addEventListener('click', () => {
-                    navigateToSearchResult(result);
-                });
-                
-                searchResults.appendChild(resultElement);
+
+                option.addEventListener('mousedown', (e) => e.preventDefault());
+                option.addEventListener('click', () => navigateToSearchResult(result));
+                resultsList.appendChild(option);
             });
-            
-            searchResults.classList.add('active');
+
+            setStatus(`${currentResults.length} ${currentResults.length === 1 ? 'resultado' : 'resultados'}`);
+            openSearchPanel();
+            setActiveOption(-1);
         }
-        
+
         // Función para navegar a un resultado (categoría o item)
         function navigateToSearchResult(result) {
-            // Cerrar resultados
-            searchResults.classList.remove('active');
-            searchInput.value = '';
-            
+            resetSearch();
+
             if (result.type === 'category') {
-                // Navegar directamente a la categoría
                 navigateToCategory(result.id);
-                
-                // Resaltar la sección de categoría
+
                 setTimeout(() => {
                     const categorySection = document.getElementById(result.id);
                     if (categorySection) {
-                        // Resaltar toda la sección
                         categorySection.classList.add('highlighted');
-                        
-                        // Desplazarse a la categoría
                         categorySection.scrollIntoView({
-                            behavior: 'smooth',
+                            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
                             block: 'start'
                         });
-                        
-                        // Quitar resaltado después de 3 segundos
-                        setTimeout(() => {
-                            categorySection.classList.remove('highlighted');
-                        }, 3000);
+                        setTimeout(() => categorySection.classList.remove('highlighted'), 3000);
                     }
                 }, 300);
             } else {
-                // Navegar a la categoría del item
                 navigateToCategory(result.category);
-                
-                // Desplazarse al elemento después de un breve retraso
+
                 setTimeout(() => {
                     const categorySection = document.getElementById(result.category);
-                    if (categorySection) {
-                        // Buscar el elemento dentro de la categoría
-                        const itemElement = categorySection.querySelector(`[data-item-id="${result.id}"]`);
-                        if (itemElement) {
-                            // Resaltar el elemento
-                            itemElement.classList.add('highlighted');
-                            
-                            // Desplazarse al elemento
-                            itemElement.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'center'
-                            });
-                            
-                            // Quitar resaltado después de 3 segundos
-                            setTimeout(() => {
-                                itemElement.classList.remove('highlighted');
-                            }, 3000);
-                        }
-                    }
+                    if (!categorySection) return;
+                    const itemElement = categorySection.querySelector(`[data-item-id="${result.id}"]`);
+                    if (!itemElement) return;
+                    itemElement.classList.add('highlighted');
+                    itemElement.scrollIntoView({
+                        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                        block: 'center'
+                    });
+                    setTimeout(() => itemElement.classList.remove('highlighted'), 3000);
                 }, 500);
             }
         }
-        
-        // Event listeners
+
         searchInput.addEventListener('input', (e) => {
             const query = e.target.value;
-            
-            // Mostrar/ocultar botón de limpiar
+
             if (query.trim()) {
                 clearButton.style.display = 'flex';
             } else {
                 clearButton.style.display = 'none';
-                searchResults.classList.remove('active');
+                resetSearch();
+                return;
             }
-            
-            // Debounce para evitar búsquedas frecuentes
+
             clearTimeout(searchTimeout);
             searchTimeout = setTimeout(() => {
+                searchTimeout = null;
                 performSearch(query);
-            }, 300);
+            }, 250);
         });
-        
+
         searchInput.addEventListener('focus', () => {
-            if (searchInput.value.trim()) {
-                searchResults.classList.add('active');
-            }
+            if (suppressFocusOpen) return;
+            if (searchInput.value.trim() && !isOpen) performSearch(searchInput.value);
         });
-        
+
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('.search-container')) {
-                searchResults.classList.remove('active');
-            }
+            if (!headerSearch.contains(e.target)) closeSearchPanel();
         });
-        
+
         clearButton.addEventListener('click', () => {
-            searchInput.value = '';
-            searchResults.innerHTML = '';
-            searchResults.classList.remove('active');
-            clearButton.style.display = 'none';
-            searchInput.focus();
+            resetSearch({ focus: true });
         });
-        
-        // Manejar teclas especiales
-        searchInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                searchResults.classList.remove('active');
-                searchInput.blur();
+
+        // Un solo listener cubre input, botón de limpiar y cualquier control del buscador.
+        headerSearch.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isOpen) {
+                e.preventDefault();
+                closeSearchPanel();
+                suppressFocusOpen = true;
+                searchInput.focus();
+                setTimeout(() => { suppressFocusOpen = false; }, 0);
+                return;
             }
-            
-            if (e.key === 'Enter' && searchInput.value.trim()) {
-                const firstResult = searchResults.querySelector('.search-result-item');
-                if (firstResult) {
-                    firstResult.click();
+
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                if (!searchInput.value.trim()) return;
+                e.preventDefault();
+                if (searchTimeout) {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = null;
+                    performSearch(searchInput.value);
+                } else if (!isOpen) {
+                    performSearch(searchInput.value);
                 }
+                if (!currentResults.length) return;
+                if (e.key === 'ArrowDown') {
+                    setActiveOption(activeIndex < 0 ? 0 : (activeIndex + 1) % currentResults.length);
+                } else {
+                    setActiveOption(activeIndex < 0 ? currentResults.length - 1 : (activeIndex - 1 + currentResults.length) % currentResults.length);
+                }
+                return;
+            }
+
+            if (e.key === 'Enter' && searchInput.value.trim()) {
+                e.preventDefault();
+                if (searchTimeout) {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = null;
+                    performSearch(searchInput.value);
+                } else if (currentResults.length === 0) {
+                    performSearch(searchInput.value);
+                }
+                const chosen = currentResults[activeIndex >= 0 ? activeIndex : 0];
+                if (chosen) navigateToSearchResult(chosen);
             }
         });
-        
+
+        headerSearch.addEventListener('focusout', () => {
+            setTimeout(() => {
+                if (!headerSearch.contains(document.activeElement)) closeSearchPanel();
+            }, 0);
+        });
+
         Utils.log('Buscador configurado exitosamente');
     }
-    
+
     // Inicializa la aplicación
     async function init() {
         try {
@@ -881,13 +1014,18 @@
             
             // Inicializar DOM
             initDOM();
+            addBackToTopLinks();
+            setupScrollSpy();
 
-            syncHeaderScrollPadding();
+            syncLayoutMetrics();
             const header = document.querySelector('.main-header');
-            if (header && window.ResizeObserver) {
-                new ResizeObserver(syncHeaderScrollPadding).observe(header);
+            const subnav = document.querySelector('.menu-subnav');
+            if (window.ResizeObserver) {
+                const metricsObserver = new ResizeObserver(syncLayoutMetrics);
+                if (header) metricsObserver.observe(header);
+                if (subnav) metricsObserver.observe(subnav);
             }
-            window.addEventListener('resize', syncHeaderScrollPadding);
+            window.addEventListener('resize', syncLayoutMetrics);
             
             // Cargar datos
             await loadMenuData();
@@ -920,6 +1058,7 @@
         init: init,
         navigateToCategory: navigateToCategory,
         getItemsByCategory: getItemsByCategory,
-        loadAllCategories: loadAllCategories
+        loadAllCategories: loadAllCategories,
+        normalizeText: normalizeText
     };
 })();

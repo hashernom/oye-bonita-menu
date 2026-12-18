@@ -217,21 +217,21 @@
           "items": [
             {
               "id": "buchanans-deluxe-375",
-              "name": "Buchanans Deluxe (375 ml)",
+              "name": "Buchanan's Deluxe (375 ml)",
               "description": "",
               "price": 150000,
               "tags": ["Whisky"]
             },
             {
               "id": "buchanans-deluxe-750",
-              "name": "Buchanans Deluxe (750 ml)",
+              "name": "Buchanan's Deluxe (750 ml)",
               "description": "",
               "price": 280000,
               "tags": ["Whisky"]
             },
             {
               "id": "buchanans-master-750",
-              "name": "Buchanans Master (750 ml)",
+              "name": "Buchanan's Master (750 ml)",
               "description": "",
               "price": 320000,
               "tags": ["Whisky", "Premium"]
@@ -266,14 +266,14 @@
             },
             {
               "id": "jack-daniels-750",
-              "name": "Jack Daniels (750 ml)",
+              "name": "Jack Daniel's (750 ml)",
               "description": "",
               "price": 220000,
               "tags": ["Whisky"]
             },
             {
               "id": "jack-daniels-canela-750",
-              "name": "Jack Daniels Canela (750 ml)",
+              "name": "Jack Daniel's Canela (750 ml)",
               "description": "",
               "price": 220000,
               "tags": ["Whisky"]
@@ -354,14 +354,14 @@
           "items": [
             {
               "id": "cerveza-poker-aguila",
-              "name": "Poker / Aguila",
+              "name": "Poker / Águila",
               "description": "",
               "price": 5000,
               "tags": ["Cerveza"]
             },
             {
               "id": "cerveza-premium",
-              "name": "Aguila Light / Club Colombia / Redd's / Budweiser / Heineken / Coronita",
+              "name": "Águila Light / Club Colombia / Redd's / Budweiser / Heineken / Coronita",
               "description": "",
               "price": 6000,
               "tags": ["Cerveza", "Premium"]
@@ -421,7 +421,7 @@
         {
           "id": "pechuga-ranchera",
           "name": "Pechuga Ranchera",
-          "description": "Filete de pechuga a la plancha cubierta de salchicha ranchera, maiz tierno, queso y salsa de la casa, acompañada de papas a la francesa y ensalada agridulce",
+              "description": "Filete de pechuga a la plancha cubierta de salchicha ranchera, maíz tierno, queso y salsa de la casa, acompañada de papas a la francesa y ensalada agridulce",
           "price": 35000,
           "tags": []
         },
